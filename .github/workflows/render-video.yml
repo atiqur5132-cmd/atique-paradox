@@ -4,13 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       composition_id:
-        description: "Composition ID to render (e.g. ViralShort, HelloWorld)"
+        description: "Composition ID to render (e.g. RizqDivineShort, ViralShort, HelloWorld)"
         required: true
-        default: "ViralShort"
+        default: "RizqDivineShort"
       output_filename:
         description: "Output video filename"
         required: true
-        default: "rendered_video.mp4"
+        default: "rizq_divine_short.mp4"
 
 jobs:
   render:

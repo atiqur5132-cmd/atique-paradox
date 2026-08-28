@@ -1,13 +1,24 @@
 import "./index.css";
 import { Composition } from "remotion";
+import { RizqDivineShort } from "./RizqShort/RizqDivineShort";
+import { ViralShort } from "./ViralShort/ViralShort";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
-import { ViralShort } from "./ViralShort/ViralShort";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      {/* 9:16 Vertical Reel/Short Composition */}
+      {/* 9:16 Divine Sustenance & Nature Organisms Reel */}
+      <Composition
+        id="RizqDivineShort"
+        component={RizqDivineShort}
+        durationInFrames={450} // 15 seconds @ 30fps
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* 9:16 Vertical Developer Reel */}
       <Composition
         id="ViralShort"
         component={ViralShort}
