@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paradox Motion & B-Roll Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Outfit:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-neon">
+
+  <!-- Viewport Wrapper (Handles 16:9 / 9:16 aspect ratios) -->
+  <div id="viewport-container" class="ratio-16-9">
+    <canvas id="main-canvas"></canvas>
+    
+    <!-- Kinetic Typography Overlay Layer -->
+    <div id="kinetic-overlay" class="overlay-layer hidden">
+      <div class="kinetic-text-wrap">
+        <h1 id="kinetic-title">STOP SCROLLING</h1>
+        <p id="kinetic-subtitle">Watch this AI breakthrough</p>
+      </div>
+    </div>
+
+    <!-- Code Terminal Overlay Layer -->
+    <div id="terminal-overlay" class="overlay-layer hidden">
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <div class="window-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">neural_engine.py</span>
+          <span class="terminal-badge">Python 3.14</span>
+        </div>
+        <div class="terminal-body">
+          <pre><code id="code-stream"></code></pre>
+          <span class="cursor">█</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Studio Control Panel (Hideable with 'H') -->
+  <div id="control-panel" class="studio-panel">
+    <div class="panel-header">
+      <div class="brand">
+        <span class="brand-logo">⚡</span>
+        <div>
+          <h2>PARADOX STUDIO</h2>
+          <span class="subtext">B-Roll & Visual Generator</span>
+        </div>
+      </div>
+      <button id="btn-toggle-panel" title="Hide UI (Press 'H')">✕</button>
+    </div>
+
+    <div class="panel-body">
+      <!-- Scene Selector -->
+      <div class="control-group">
+        <label>🎬 Animation Scene</label>
+        <div class="scene-grid">
+          <button class="scene-btn active" data-scene="neural">🧠 Neural Web</button>
+          <button class="scene-btn" data-scene="grid3d">🌐 3D Cyber Grid</button>
+          <button class="scene-btn" data-scene="matrix">💻 Matrix Rain</button>
+          <button class="scene-btn" data-scene="particles">✨ Particle Warp</button>
+          <button class="scene-btn" data-scene="terminal">⚡ Code Terminal</button>
+          <button class="scene-btn" data-scene="kinetic">🔥 Kinetic Hook</button>
+        </div>
+      </div>
+
+      <!-- Color Theme -->
+      <div class="control-group">
+        <label>🎨 Visual Theme</label>
+        <div class="theme-row">
+          <button class="theme-dot active" data-theme="neon" style="--c: #00f2ff;" title="Cyber Cyan"></button>
+          <button class="theme-dot" data-theme="purple" style="--c: #a855f7;" title="Synth Purple"></button>
+          <button class="theme-dot" data-theme="emerald" style="--c: #10b981;" title="Matrix Green"></button>
+          <button class="theme-dot" data-theme="crimson" style="--c: #f43f5e;" title="Crimson Red"></button>
+          <button class="theme-dot" data-theme="gold" style="--c: #f59e0b;" title="Amber Gold"></button>
+        </div>
+      </div>
+
+      <!-- Format / Aspect Ratio -->
+      <div class="control-group">
+        <label>📐 Aspect Ratio</label>
+        <div class="ratio-toggle">
+          <button class="ratio-btn active" data-ratio="16-9">16:9 (YouTube)</button>
+          <button class="ratio-btn" data-ratio="9-16">9:16 (Reels/Shorts)</button>
+          <button class="ratio-btn" data-ratio="1-1">1:1 (Square)</button>
+        </div>
+      </div>
+
+      <!-- Speed & Density Controls -->
+      <div class="control-group">
+        <div class="slider-row">
+          <label>Speed: <span id="val-speed">1.0x</span></label>
+          <input type="range" id="slider-speed" min="0.2" max="3.0" step="0.1" value="1.0">
+        </div>
+        <div class="slider-row">
+          <label>Density / Glow: <span id="val-density">100</span></label>
+          <input type="range" id="slider-density" min="30" max="250" step="5" value="100">
+        </div>
+      </div>
+
+      <!-- Kinetic Text Customizer -->
+      <div id="kinetic-inputs" class="control-group hidden">
+        <label>📝 Custom Hook Text</label>
+        <input type="text" id="input-title" placeholder="Hook line (e.g., STOP SCROLLING)" value="STOP SCROLLING">
+        <input type="text" id="input-sub" placeholder="Sub-line" value="Watch this AI breakthrough" style="margin-top: 6px;">
+      </div>
+
+      <!-- Actions -->
+      <div class="action-buttons">
+        <button id="btn-record" class="btn-primary">🔴 Start Recording</button>
+        <button id="btn-fullscreen" class="btn-secondary">⛶ Fullscreen (F)</button>
+      </div>
+
+      <div class="shortcuts-hint">
+        <span>💡 Shortcut: Press <b>H</b> to Hide Controls | <b>F</b> for Fullscreen | <b>Space</b> to Pause</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unhide Button (shown when panel is closed) -->
+  <button id="btn-unhide-panel" class="unhide-btn hidden" title="Show UI (Press 'H')">⚙️ Controls</button>
+
+  <!-- Recording Timer Overlay -->
+  <div id="rec-indicator" class="rec-badge hidden">
+    <span class="blinking-dot"></span>
+    <span id="rec-timer">REC 00:00</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
