@@ -1,0 +1,69 @@
+{
+  "default_preset": "tech_explainer",
+  "presets": {
+    "documentary_mystery": {
+      "name": "Deep Documentary & Mystery",
+      "voice": "en-US-ChristopherNeural",
+      "rate": "-2%",
+      "pitch": "-1Hz",
+      "volume": "+0%",
+      "best_for": "History, True Crime, Space, Science, Mystery & Long-form Documentaries"
+    },
+    "storytelling_casual": {
+      "name": "Casual & Relatable Explainer",
+      "voice": "en-US-GuyNeural",
+      "rate": "+0%",
+      "pitch": "+0Hz",
+      "volume": "+0%",
+      "best_for": "General YouTube videos, Life Advice, Case Studies, Productivity"
+    },
+    "tech_explainer": {
+      "name": "Crisp Tech & AI Explainer",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+4%",
+      "pitch": "+0Hz",
+      "volume": "+0%",
+      "best_for": "Coding, AI Tools, Gadgets, Tech Reviews, Tutorials"
+    },
+    "viral_shorts_male": {
+      "name": "High-Energy Viral Shorts / Reels",
+      "voice": "en-US-EricNeural",
+      "rate": "+10%",
+      "pitch": "+1Hz",
+      "volume": "+0%",
+      "best_for": "YouTube Shorts, Instagram Reels, TikTok, High Retention Hooks"
+    },
+    "luxury_british_male": {
+      "name": "Luxury & Deep British Accent",
+      "voice": "en-GB-RyanNeural",
+      "rate": "-3%",
+      "pitch": "-2Hz",
+      "volume": "+0%",
+      "best_for": "Luxury Lifestyle, Automotive, History, High-end Brand stories"
+    },
+    "professional_female": {
+      "name": "Clear & Polished Female Voice",
+      "voice": "en-US-JennyNeural",
+      "rate": "+0%",
+      "pitch": "+0Hz",
+      "volume": "+0%",
+      "best_for": "Corporate, Tutorials, EdTech, Self-Improvement, Health & Wellness"
+    },
+    "storytelling_female": {
+      "name": "Expressive Narrative Female",
+      "voice": "en-US-AriaNeural",
+      "rate": "+1%",
+      "pitch": "+0Hz",
+      "volume": "+0%",
+      "best_for": "Storytelling, Novels, Psychology, Emotional Case Studies"
+    },
+    "finance_business_male": {
+      "name": "Confident Finance & Business",
+      "voice": "en-US-BrianNeural",
+      "rate": "+2%",
+      "pitch": "+0Hz",
+      "volume": "+0%",
+      "best_for": "Stock Market, Crypto, Business breakdowns, Money & Investing"
+    }
+  }
+}

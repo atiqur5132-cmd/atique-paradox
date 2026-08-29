@@ -4,13 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       composition_id:
-        description: "Composition ID to render (e.g. RizqDivineShort, ViralShort, HelloWorld)"
+        description: "Composition ID to render (e.g. AstraOpenAIVideo, RizqDivineShort, ViralShort)"
         required: true
-        default: "RizqDivineShort"
+        default: "AstraOpenAIVideo"
       output_filename:
         description: "Output video filename"
         required: true
-        default: "rizq_divine_short.mp4"
+        default: "Astra_OpenAI_DeepDive.mp4"
 
 jobs:
   render:

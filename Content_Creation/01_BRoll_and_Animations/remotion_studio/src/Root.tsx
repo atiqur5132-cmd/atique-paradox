@@ -1,5 +1,6 @@
 import "./index.css";
 import { Composition } from "remotion";
+import { AstraMainVideo } from "./AstraVideo/AstraMainVideo";
 import { RizqDivineShort } from "./RizqShort/RizqDivineShort";
 import { ViralShort } from "./ViralShort/ViralShort";
 import { HelloWorld } from "./HelloWorld";
@@ -8,6 +9,15 @@ import { Logo } from "./HelloWorld/Logo";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* 16:9 Full 6-Minute OpenAI Astra Deep Dive Breakdown */}
+      <Composition
+        id="AstraOpenAIVideo"
+        component={AstraMainVideo}
+        durationInFrames={10983} // 366.1s @ 30fps (Exact 06:06 audio sync)
+        fps={30}
+        width={1920}
+        height={1080}
+      />
       {/* 9:16 Divine Sustenance & Nature Organisms Reel */}
       <Composition
         id="RizqDivineShort"
