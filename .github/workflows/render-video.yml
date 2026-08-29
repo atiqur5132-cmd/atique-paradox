@@ -1,4 +1,5 @@
 name: 🎬 Cloud Video Renderer (Remotion)
+# Trigger: Manual on-demand 1080p Cloud Video Render (Concurrency: 4x)
 
 on:
   workflow_dispatch:
