@@ -32,11 +32,11 @@ jobs:
         working-directory: Content_Creation/01_BRoll_and_Animations/remotion_studio
         run: npm ci
 
-      - name: 🎥 Render Remotion Video (Cloud GPU/CPU Accelerated)
+      - name: 🎥 Render Remotion Video (Cloud Accelerated)
         working-directory: Content_Creation/01_BRoll_and_Animations/remotion_studio
         run: |
           mkdir -p out
-          npx remotion render ${{ github.event.inputs.composition_id }} out/${{ github.event.inputs.output_filename }}
+          npx remotion render ${{ github.event.inputs.composition_id }} out/${{ github.event.inputs.output_filename }} --concurrency=4 --gl=angle
 
       - name: 🚀 Upload Rendered Video Artifact
         uses: actions/upload-artifact@v4
