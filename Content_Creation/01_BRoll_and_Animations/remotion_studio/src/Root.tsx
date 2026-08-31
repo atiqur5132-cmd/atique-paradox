@@ -1,5 +1,6 @@
 import "./index.css";
 import { Composition } from "remotion";
+import { BenchmarksMainVideo } from "./BenchmarksVideo/BenchmarksMainVideo";
 import { AstraMainVideo } from "./AstraVideo/AstraMainVideo";
 import { RizqDivineShort } from "./RizqShort/RizqDivineShort";
 import { ViralShort } from "./ViralShort/ViralShort";
@@ -9,6 +10,15 @@ import { Logo } from "./HelloWorld/Logo";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* 16:9 Full-Screen Dynamic AI Benchmarks Motion Graphics Explainer */}
+      <Composition
+        id="AIBenchmarksExplained"
+        component={BenchmarksMainVideo}
+        durationInFrames={9477} // 315.9s @ 30fps (Exact 05:15 audio sync)
+        fps={30}
+        width={1920}
+        height={1080}
+      />
       {/* 16:9 Full 6-Minute OpenAI Astra Deep Dive Breakdown */}
       <Composition
         id="AstraOpenAIVideo"

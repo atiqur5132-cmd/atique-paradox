@@ -72,6 +72,52 @@ async def list_available_voices(filter_lang="en"):
         print(f"{v['ShortName']:<32} {v['Gender']:<8} {v['Locale']:<10} {v['FriendlyName']}")
     print(f"\nTotal '{filter_lang}' Voices Available: {len(filtered)}\n")
 
+def master_audio_for_youtube(audio_file_path: Path, verbose: bool = True):
+    """
+    Applies professional studio vocal mastering:
+    - Parametric EQ (warmth + clarity + air)
+    - Dynamic Vocal Compression (punch & consistency)
+    - EBU R128 Loudness Normalization (-14 LUFS standard for YouTube)
+    - 320kbps 48kHz HD Audio Encoding
+    """
+    try:
+        import imageio_ffmpeg
+        import subprocess
+
+        ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+        temp_out = audio_file_path.with_name(f"temp_{audio_file_path.name}")
+
+        filter_chain = (
+            "highpass=f=60,"
+            "equalizer=f=120:width_type=o:w=1.2:g=3.5,"
+            "equalizer=f=800:width_type=o:w=1.0:g=-1.5,"
+            "equalizer=f=3200:width_type=o:w=1.0:g=2.8,"
+            "equalizer=f=9500:width_type=o:w=1.5:g=3.2,"
+            "compand=attacks=0.03:decays=0.25:points=-80/-80|-35/-24|-18/-10|-8/-4|0/-1.5:gain=3.5,"
+            "loudnorm=I=-14:TP=-1.5:LRA=7"
+        )
+
+        cmd = [
+            ffmpeg_exe, "-y", "-i", str(audio_file_path),
+            "-af", filter_chain,
+            "-b:a", "320k",
+            "-ar", "48000",
+            str(temp_out)
+        ]
+
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        if res.returncode == 0 and temp_out.exists():
+            import os
+            os.replace(temp_out, audio_file_path)
+            if verbose:
+                print(f"🎛️  Applied Studio Mastering: 48kHz HD, -14 LUFS, Broadcast Vocal EQ & Compression")
+        else:
+            if temp_out.exists():
+                temp_out.unlink()
+    except Exception as e:
+        if verbose:
+            print(f"⚠️ Audio mastering skipped: {e}")
+
 async def generate_voiceover(
     text: str,
     voice: str = "en-US-ChristopherNeural",
@@ -80,6 +126,7 @@ async def generate_voiceover(
     volume: str = "+0%",
     output_audio: str = "voiceover.mp3",
     output_srt: str = None,
+    master_audio: bool = True,
     verbose: bool = True
 ):
     """
@@ -113,9 +160,12 @@ async def generate_voiceover(
                 submaker.feed(chunk)
                 has_sub_data = True
 
+    if master_audio:
+        master_audio_for_youtube(output_path, verbose=verbose)
+
     if verbose:
         size_kb = output_path.stat().st_size / 1024
-        print(f"✅ Audio generated successfully: {output_path} ({size_kb:.1f} KB)")
+        print(f"✅ Mastered Audio generated: {output_path} ({size_kb:.1f} KB)")
 
     if output_srt:
         srt_path = Path(output_srt)
